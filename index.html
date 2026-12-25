@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080914">
+<title>NOICE AI</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#080914;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+.app{display:flex;min-height:100vh}
+.sidebar{
+ width:250px;background:#101120;
+ border-right:1px solid #292943;
+ padding:22px;display:flex;
+ flex-direction:column;gap:22px;
+}
+.logo{
+ font-size:29px;font-weight:900;
+ background:linear-gradient(90deg,#a16aff,#38d7ff);
+ color:transparent;background-clip:text;
+}
+.new{
+ padding:13px;background:#25213e;
+ border:1px solid #514579;
+ border-radius:12px;color:white;
+ cursor:pointer;
+}
+.nav{display:grid;gap:8px}
+.nav button{
+ background:transparent;color:#c9c7df;
+ border:0;border-radius:10px;
+ padding:13px;text-align:left;
+ cursor:pointer;font-size:14px;
+}
+.nav button:hover{background:#272443}
+.main{flex:1;min-width:0}
+.top{
+ height:68px;border-bottom:1px solid #25253c;
+ display:flex;align-items:center;
+ justify-content:space-between;padding:0 25px;
+}
+.top small{color:#55e7a2}
+.content{
+ max-width:1050px;margin:auto;
+ padding:35px 24px;
+}
+.hero{text-align:center;margin:45px 0}
+.hero h1{
+ font-size:clamp(35px,6vw,65px);
+ background:linear-gradient(90deg,#a16aff,#38d7ff);
+ color:transparent;background-clip:text;
+ margin-bottom:17px;
+}
+.hero p{color:#aaaac1;line-height:1.8}
+.chat{
+ max-width:760px;margin:35px auto;
+ padding:15px;background:#17182a;
+ border:1px solid #484365;border-radius:18px;
+}
+textarea{
+ width:100%;height:90px;resize:vertical;
+ background:transparent;color:white;
+ border:0;outline:none;font-size:16px;
+ padding:10px;
+}
+.chat-bottom{
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.chat-bottom small{color:#888}
+.send{
+ background:linear-gradient(90deg,#8955ff,#258dff);
+ color:white;border:0;border-radius:10px;
+ padding:12px 23px;cursor:pointer;
+}
+.title{font-size:21px;margin:40px 0 18px}
+.tools{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:14px;
+}
+.tool{
+ background:#141527;border:1px solid #292a46;
+ border-radius:15px;padding:20px;
+ cursor:pointer;transition:.2s;
+}
+.tool:hover{border-color:#9869ff;transform:translateY(-3px)}
+.tool div{font-size:28px;margin-bottom:12px}
+.tool h3{margin-bottom:9px;font-size:16px}
+.tool p{font-size:12px;color:#9999b5;line-height:1.6}
+#messages{max-width:760px;margin:auto}
+.message{
+ background:#1a1b30;padding:15px;
+ border-radius:12px;margin:12px 0;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ line-height:1.6;
+}
+.user{background:#30264c}
+.footer{text-align:center;color:#777;padding:30px}
+@media(max-width:750px){
+ .sidebar{width:65px;padding:12px 6px}
+ .logo{font-size:11px;text-align:center}
+ .new{font-size:0;padding:12px}
+ .new:after{content:"+";font-size:20px}
+ .nav button{text-align:center;font-size:0;padding:14px 2px}
+ .nav button span{font-size:19px}
+ .tools{grid-template-columns:repeat(2,1fr)}
+ .content{padding:20px 12px}
+}
+@media(max-width:380px){
+ .tools{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+ <div class="logo">NOICE AI</div>
+ <button class="new" onclick="newChat()">＋ New Chat</button>
+ <div class="nav">
+  <button onclick="home()"><span>🏠</span> Home</button>
+  <button onclick="focusChat()"><span>💬</span> AI Chat</button>
+  <button onclick="tool('Coding AI')"><span>💻</span> Coding</button>
+  <button onclick="tool('Website Builder')"><span>🌐</span> Website Builder</button>
+  <button onclick="tool('App Builder')"><span>📱</span> App Builder</button>
+  <button onclick="tool('AI Image')"><span>🎨</span> AI Image</button>
+  <button onclick="tool('AI Video')"><span>🎬</span> AI Video</button>
+  <button onclick="tool('Long Video Studio')"><span>🎞️</span> Long Video</button>
+  <button onclick="tool('Story AI')"><span>📖</span> Story AI</button>
+  <button onclick="tool('PDF Assistant')"><span>📄</span> PDF Assistant</button>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="top">
+  <strong>NOICE AI</strong>
+  <small>● AI Workspace</small>
+ </header>
+
+ <div class="content" id="home">
+  <section class="hero">
+   <h1>Imagine. Create. Build.</h1>
+   <p>Your All-in-One AI Workspace.<br>
+   One place for ideas, coding and creativity.</p>
+  </section>
+
+  <div id="messages"></div>
+
+  <section class="chat" id="chatbox">
+   <textarea id="prompt" placeholder="Ask NOICE AI anything..."></textarea>
+   <div class="chat-bottom">
+    <small>AI Assistant</small>
+    <button class="send" onclick="send()">Send ↗</button>
+   </div>
+  </section>
+
+  <h2 class="title">Explore AI Tools</h2>
+
+  <section class="tools">
+   <div class="tool" onclick="tool('AI Chat')">
+    <div>💬</div><h3>AI Chat</h3><p>Talk with AI assistant.</p>
+   </div>
+   <div class="tool" onclick="tool('Coding AI')">
+    <div>💻</div><h3>Coding AI</h3><p>Code and debug projects.</p>
+   </div>
+   <div class="tool" onclick="tool('Website Builder')">
+    <div>🌐</div><h3>Website Builder</h3><p>Create modern websites.</p>
+   </div>
+   <div class="tool" onclick="tool('App Builder')">
+    <div>📱</div><h3>App Builder</h3><p>Build application projects.</p>
+   </div>
+   <div class="tool" onclick="tool('AI Image')">
+    <div>🎨</div><h3>AI Image</h3><p>AI image creation.</p>
+   </div>
+   <div class="tool" onclick="tool('AI Video')">
+    <div>🎬</div><h3>AI Video</h3><p>Video creation workspace.</p>
+   </div>
+   <div class="tool" onclick="tool('Long Video Studio')">
+    <div>🎞️</div><h3>Long Video Studio</h3><p>Long-form video projects.</p>
+   </div>
+   <div class="tool" onclick="tool('Story AI')">
+    <div>📖</div><h3>Story AI</h3><p>Stories and scripts.</p>
+   </div>
+   <div class="tool" onclick="tool('PDF Assistant')">
+    <div>📄</div><h3>PDF Assistant</h3><p>Document workspace.</p>
+   </div>
+  </section>
+ </div>
+ <footer class="footer">NOICE AI © 2026</footer>
+</main>
+</div>
+
+<script>
+const promptBox=document.getElementById('prompt');
+const messages=document.getElementById('messages');
+
+function send(){
+ const value=promptBox.value.trim();
+ if(!value)return;
+ add(value,'user');
+ add('NOICE AI is being configured. Real AI connection is coming in the next steps.','assistant');
+ promptBox.value='';
+}
+function add(text,type){
+ const div=document.createElement('div');
+ div.className='message '+type;
+ div.textContent=text;
+ messages.appendChild(div);
+}
+function newChat(){
+ messages.innerHTML='';
+ promptBox.value='';
+}
+function focusChat(){
+ document.getElementById('chatbox').scrollIntoView({behavior:'smooth'});
+ promptBox.focus();
+}
+function tool(name){
+ promptBox.value='Help me with '+name;
+ focusChat();
+}
+function home(){
+ document.getElementById('home').scrollIntoView({behavior:'smooth'});
+}
+promptBox.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.shiftKey){
+  e.preventDefault();send();
+ }
+});
+</script>
+</body>
+</html>
